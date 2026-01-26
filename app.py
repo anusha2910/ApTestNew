@@ -157,12 +157,12 @@ def upload_csv():
     if request.method == 'POST':
         if 'csv_file' not in request.files:
             flash('No file selected.', 'error')
-            return redirect(request.url)
+            return redirect(url_for('upload_csv'))
         
         file = request.files['csv_file']
         if file.filename == '':
             flash('No file selected.', 'error')
-            return redirect(request.url)
+            return redirect(url_for('upload_csv'))
         
         if file and file.filename.endswith('.csv'):
             try:
