@@ -10,7 +10,12 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 secret_key = os.environ.get('SESSION_SECRET')
 if not secret_key:
-    raise RuntimeError("SESSION_SECRET environment variable is required for security. Please set it in your environment.")
+   import os
+from flask import Flask
+
+app = Flask(__name__)
+
+app.secret_key = os.environ.get("SESSION_SECRET", "mysecretkey123")
 app.config['SECRET_KEY'] = secret_key
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -248,7 +253,7 @@ def take_test(question_num):
                          question=question,
                          question_num=question_num,
                          total_questions=total_questions,
-                         current_answer=current_answer,
+                         current_answer=None,
                          remaining_time=int(remaining_time),
                          time_limit=session.get('time_limit', 10))
 
